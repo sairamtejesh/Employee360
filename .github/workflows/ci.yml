@@ -71,7 +71,7 @@ jobs:
           coverage xml -o coverage.xml
       - name: Upload coverage artifact
         if: matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: backend-coverage
           path: backend/coverage.xml
@@ -100,7 +100,7 @@ jobs:
       - run: npm run build
       - name: Upload production build
         if: matrix.node-version == 22
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: frontend/dist
