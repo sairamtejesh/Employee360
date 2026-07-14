@@ -1,0 +1,66 @@
+name: Bug report
+description: Report reproducible behavior that is not working as expected
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping improve Employee360. Remove all private employee or production data before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Sign in as ...
+        2. Open ...
+        3. Select ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Authentication and permissions
+        - Employees and organizations
+        - Projects, teams, and tasks
+        - Attendance and leave
+        - Assets, payslips, or policies
+        - Chat, notifications, or realtime
+        - Cafeteria
+        - Employee copilot
+        - Frontend or responsive layout
+        - Deployment or documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, operating system, Python/Node versions, and local deployment method.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Do not include tokens, credentials, personal data, or production configuration.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed all sensitive and personal information.
+          required: true
