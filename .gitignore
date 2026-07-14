@@ -1,0 +1,87 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.sqlite3
+*.db
+*.log
+celerybeat-schedule*
+backend/media/
+backend/staticfiles/
+backend/production_backups/
+
+# Node / React / Vite
+node_modules/
+frontend/node_modules/
+dist/
+build/
+frontend/dist/
+frontend/build/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test and tooling output
+coverage/
+test-results/
+playwright-report/
+.cache/
+.parcel-cache/
+
+# Deployment/runtime artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+.deploy_release/
+tmp/
+temp/
+redis-data/
+postgres-local/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local screenshots; keep the guide
+screenshots/*
+!screenshots/README.md
