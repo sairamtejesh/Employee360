@@ -1,0 +1,20 @@
+{
+  "name": "MyHub",
+  "short_name": "MyHub",
+  "id": "/?app=myhub",
+  "start_url": "/employee/login",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "description": "MyHub work updates and urgent task alerts.",
+  "icons": [
+    {
+      "src": "/myhub-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
