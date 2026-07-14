@@ -1,0 +1,18 @@
+[Unit]
+Description=Employee360 ASGI web service
+After=network.target redis-server.service
+Requires=redis-server.service
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/srv/employee360/backend
+EnvironmentFile=/srv/employee360/.env
+RuntimeDirectory=office_work_tracker
+RuntimeDirectoryMode=0755
+ExecStart=/srv/employee360/backend/venv/bin/daphne -u /run/office_work_tracker/office_work_tracker.sock office_work_tracker.asgi:application
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

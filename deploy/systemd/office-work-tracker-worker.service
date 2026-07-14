@@ -1,0 +1,16 @@
+[Unit]
+Description=Employee360 Celery worker
+After=network.target redis-server.service
+Requires=redis-server.service
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/employee360/backend
+EnvironmentFile=/srv/employee360/.env
+ExecStart=/srv/employee360/backend/venv/bin/celery -A office_work_tracker worker -l INFO
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

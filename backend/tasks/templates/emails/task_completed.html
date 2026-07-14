@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Completed</title>
+</head>
+<body style="margin:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;color:#172033;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef2f7;padding:28px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:660px;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #d8dee9;">
+          <tr>
+            <td style="background:#0f172a;color:#ffffff;padding:24px 28px;">
+              <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;">MyHub</div>
+              <div style="font-size:24px;font-weight:800;margin-top:6px;">Task completed</div>
+              <div style="font-size:14px;opacity:.86;margin-top:6px;">{{ company_name }}</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px;">
+              <p style="margin:0 0 16px;">Hello {{ admin_name }},</p>
+              <p style="margin:0 0 18px;">The following task has been marked as completed.</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;background:#f8fafc;border-radius:8px;overflow:hidden;">
+                <tr><td style="padding:10px 14px;font-weight:700;">Task Name</td><td style="padding:10px 14px;">{{ task_title }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Project</td><td style="padding:10px 14px;">{{ project_name }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Completed By</td><td style="padding:10px 14px;">{{ employee_name }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Completion Date</td><td style="padding:10px 14px;">{{ completed_at }}</td></tr>
+              </table>
+              <h3 style="margin:22px 0 8px;font-size:15px;">Task Description</h3>
+              <p style="margin:0 0 22px;line-height:1.6;color:#475569;">{{ description|linebreaksbr }}</p>
+              <p style="margin:0 0 24px;">Please review the completed task.</p>
+              <a href="{{ portal_url }}" style="display:inline-block;background:#172033;color:#ffffff;text-decoration:none;padding:12px 16px;border-radius:7px;font-weight:700;">Review Task</a>
+              <p style="margin:28px 0 0;line-height:1.6;color:#475569;">Regards,<br>MyHub Team</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

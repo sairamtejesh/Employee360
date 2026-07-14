@@ -1,0 +1,41 @@
+from django.urls import path
+
+from .views import (
+    CafeteriaTodayLayoutView,
+    CafeteriaActivityView,
+    CafeteriaSettingsView,
+    CafeteriaSlotsView,
+    EmployeeAvailableTablesView,
+    EmployeeCafeteriaBookView,
+    EmployeeCafeteriaDashboardView,
+    EmployeeCancelCafeteriaBookingView,
+    EmployeeDeleteCafeteriaBookingView,
+    EmployeeMyCafeteriaBookingsView,
+    EmployeeRepeatCafeteriaBookingView,
+    EmployeeSearchForCafeteriaView,
+)
+
+urlpatterns = [
+    path("cafeteria/available-tables/", EmployeeAvailableTablesView.as_view()),
+    path("cafeteria/slots/", CafeteriaSlotsView.as_view()),
+    path("cafeteria/book/", EmployeeCafeteriaBookView.as_view()),
+    path("cafeteria/book/<int:pk>/", EmployeeCancelCafeteriaBookingView.as_view()),
+    path("cafeteria/repeat/<int:pk>/", EmployeeRepeatCafeteriaBookingView.as_view()),
+    path("cafeteria/delete/<int:pk>/", EmployeeDeleteCafeteriaBookingView.as_view()),
+    path("cafeteria/my-bookings/", EmployeeMyCafeteriaBookingsView.as_view()),
+    path("cafeteria/today-layout/", CafeteriaTodayLayoutView.as_view()),
+    path("cafeteria/activity/", CafeteriaActivityView.as_view()),
+    path("cafeteria/dashboard/", EmployeeCafeteriaDashboardView.as_view()),
+    path("cafeteria/employees/", EmployeeSearchForCafeteriaView.as_view()),
+    path("cafeteria/settings/", CafeteriaSettingsView.as_view()),
+    path("hrm/cafeteria/layout/", CafeteriaTodayLayoutView.as_view()),
+    path("hrm/cafeteria/slots/", CafeteriaSlotsView.as_view()),
+    path("hrm/cafeteria/available/", EmployeeAvailableTablesView.as_view()),
+    path("hrm/cafeteria/book/", EmployeeCafeteriaBookView.as_view()),
+    path("hrm/cafeteria/repeat/<int:pk>/", EmployeeRepeatCafeteriaBookingView.as_view()),
+    path("hrm/cafeteria/cancel/<int:pk>/", EmployeeCancelCafeteriaBookingView.as_view()),
+    path("hrm/cafeteria/delete/<int:pk>/", EmployeeDeleteCafeteriaBookingView.as_view()),
+    path("hrm/cafeteria/my-bookings/", EmployeeMyCafeteriaBookingsView.as_view()),
+    path("hrm/cafeteria/activity/", CafeteriaActivityView.as_view()),
+    path("hrm/cafeteria/settings/", CafeteriaSettingsView.as_view()),
+]

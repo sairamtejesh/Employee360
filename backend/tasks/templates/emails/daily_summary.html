@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Activity Summary</title>
+</head>
+<body style="margin:0;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif;color:#172033;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f7fb;padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:680px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #d7dde8;">
+          <tr>
+            <td style="background:#172033;color:#ffffff;padding:22px 26px;">
+              <div style="font-size:22px;font-weight:800;">{{ company_name }}</div>
+              <div style="font-size:13px;opacity:.86;margin-top:4px;">Daily Activity Summary</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:26px;">
+              <p style="margin:0 0 16px;">Hi team,</p>
+              <p style="margin:0 0 18px;"><strong>Date:</strong> {{ summary_date }}</p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;background:#f8fafc;border-radius:8px;overflow:hidden;">
+                <tr><td style="padding:10px 14px;font-weight:700;">Employees Active Today</td><td style="padding:10px 14px;">{{ employees_active_today }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Tasks Created</td><td style="padding:10px 14px;">{{ tasks_created }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Tasks Completed</td><td style="padding:10px 14px;">{{ tasks_completed }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Tasks Pending</td><td style="padding:10px 14px;">{{ tasks_pending }}</td></tr>
+                <tr><td style="padding:10px 14px;font-weight:700;">Tasks Overdue</td><td style="padding:10px 14px;">{{ tasks_overdue }}</td></tr>
+              </table>
+
+              <h3 style="margin:24px 0 10px;font-size:16px;">Employee Lists</h3>
+              {% for section in department_sections %}
+                <h4 style="margin:18px 0 8px;font-size:15px;">{{ section.department }} Employees</h4>
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;border:1px solid #dbe3ef;margin-bottom:14px;">
+                  <thead>
+                    <tr style="background:#eef4ff;color:#172033;">
+                      <th align="left" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">C-Code</th>
+                      <th align="left" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">Employee</th>
+                      <th align="left" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">Department</th>
+                      <th align="left" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">Designation</th>
+                      <th align="right" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">Assigned</th>
+                      <th align="right" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">Completed</th>
+                      <th align="right" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">Pending</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for employee in section.employees %}
+                      <tr>
+                        <td style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.c_code }}</td>
+                        <td style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.name }}</td>
+                        <td style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.department }}</td>
+                        <td style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.designation }}</td>
+                        <td align="right" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.assigned }}</td>
+                        <td align="right" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.completed }}</td>
+                        <td align="right" style="padding:9px;border:1px solid #dbe3ef;font-size:12px;">{{ employee.pending }}</td>
+                      </tr>
+                    {% empty %}
+                      <tr><td colspan="7" style="padding:10px;border:1px solid #dbe3ef;color:#64748b;font-size:12px;">No active employees.</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              {% empty %}
+                <p style="color:#64748b;">No active employees found.</p>
+              {% endfor %}
+
+              <h3 style="margin:24px 0 10px;font-size:16px;">Top Pending Tasks</h3>
+              <ul>
+                {% for task in top_pending_tasks %}<li>{{ task }}</li>{% empty %}<li>None</li>{% endfor %}
+              </ul>
+
+              <h3 style="margin:24px 0 10px;font-size:16px;">Overdue Tasks</h3>
+              <ul>
+                {% for task in overdue_tasks %}<li>{{ task }}</li>{% empty %}<li>None</li>{% endfor %}
+              </ul>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
