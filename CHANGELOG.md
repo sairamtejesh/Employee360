@@ -4,9 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Cross-version backend and frontend CI with retained coverage/build artifacts
+- CodeQL scanning and Dependabot configuration
+- Full local Docker stack with PostgreSQL, Redis, Django, Celery, React, and Nginx
+- Engineering case study, quality strategy, and architecture decision records
+
 ### Planned
 
-- Continuous integration for backend and frontend checks
 - OpenAPI schema and interactive documentation
 - Expanded end-to-end workflow tests
 

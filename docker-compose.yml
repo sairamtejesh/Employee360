@@ -1,10 +1,30 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-employee360}
+      POSTGRES_USER: ${DB_USER:-employee360}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-employee360_local_only}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-employee360} -d ${DB_NAME:-employee360}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
   redis:
     image: redis:7-alpine
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   backend:
     build:
@@ -12,12 +32,17 @@ services:
     env_file:
       - ./.env
     environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
-    command: daphne -b 0.0.0.0 -p 8000 office_work_tracker.asgi:application
+    command: sh -c "python manage.py migrate --noinput && daphne -b 0.0.0.0 -p 8000 office_work_tracker.asgi:application"
     depends_on:
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     ports:
       - "8000:8000"
 
@@ -27,13 +52,17 @@ services:
     env_file:
       - ./.env
     environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
     command: celery -A office_work_tracker worker -l INFO
     depends_on:
-      - redis
-      - backend
+      backend:
+        condition: service_started
+      redis:
+        condition: service_healthy
 
   celery-beat:
     build:
@@ -41,13 +70,28 @@ services:
     env_file:
       - ./.env
     environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
     command: celery -A office_work_tracker beat -l INFO
     depends_on:
-      - redis
-      - backend
+      backend:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "8080:80"
 
 volumes:
+  postgres-data:
   redis-data:

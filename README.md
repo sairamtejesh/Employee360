@@ -5,6 +5,8 @@
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=111827)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
+[![CI](https://github.com/sairamtejesh/Employee360/actions/workflows/ci.yml/badge.svg)](https://github.com/sairamtejesh/Employee360/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sairamtejesh/Employee360/actions/workflows/codeql.yml/badge.svg)](https://github.com/sairamtejesh/Employee360/actions/workflows/codeql.yml)
 
 Employee360 is a full-stack employee management and productivity platform. It brings workforce administration, project delivery, attendance, communication, and operational reporting into one responsive application with dedicated super-admin, organization-admin, and employee experiences.
 
@@ -13,6 +15,7 @@ Employee360 is a full-stack employee management and productivity platform. It br
 ## Table of contents
 
 - [Highlights](#highlights)
+- [Engineering proof](#engineering-proof)
 - [Architecture](#architecture)
 - [Technology stack](#technology-stack)
 - [Repository structure](#repository-structure)
@@ -41,6 +44,20 @@ Employee360 is a full-stack employee management and productivity platform. It br
 - Cafeteria menus, bookings, reminders, feedback, and administration
 - Optional AI employee copilot with Ollama or Groq providers
 - Responsive React interface designed for desktop and mobile workflows
+
+## Engineering proof
+
+This repository shows how the system is engineered, not only what appears in the UI:
+
+- Automated backend validation on Python 3.11 and 3.12
+- Automated frontend validation on Node.js 20 and 22
+- CodeQL scanning for Python and JavaScript/TypeScript
+- Dependabot updates for backend, frontend, and CI dependencies
+- Reproducible six-service Docker stack with health checks
+- Explicit architecture decisions and documented engineering trade-offs
+- Sanitized public history with secrets and runtime data excluded
+
+Read the [engineering case study](docs/ENGINEERING_CASE_STUDY.md), [quality strategy](docs/QUALITY.md), and [architecture documentation](docs/ARCHITECTURE.md).
 
 ## Architecture
 
@@ -89,12 +106,14 @@ Employee360/
 │   └── office_work_tracker/ # Settings, URLs, ASGI, Celery configuration
 ├── frontend/
 │   ├── public/              # Static application assets
-│   └── src/                 # React pages, layouts, components, and API client
+│   ├── src/                 # React pages, layouts, components, and API client
+│   ├── Dockerfile           # Production multi-stage frontend image
+│   └── nginx.conf           # SPA, REST, and WebSocket reverse proxy
 ├── deploy/                  # Example Nginx/systemd/ASGI deployment templates
-├── docs/                    # Architecture and API documentation
+├── docs/                    # Architecture, ADRs, API, quality, and case study
 ├── screenshots/             # Screenshot contribution guide
-├── .github/                 # Issue and pull-request templates
-├── docker-compose.yml       # Backend, Redis, worker, and scheduler services
+├── .github/                 # CI, security, dependency, issue, and PR automation
+├── docker-compose.yml       # Complete local application stack
 └── .env.example             # Safe configuration template
 ```
 
@@ -160,13 +179,13 @@ The application opens at `http://localhost:5173`. Vite proxies `/api` and `/ws` 
 
 ### Docker Compose
 
-After configuring `.env` and providing a reachable PostgreSQL database:
+After copying `.env.example` to `.env`:
 
 ```bash
 docker compose up --build
 ```
 
-Compose starts Redis, Django/Daphne, a Celery worker, and Celery Beat. PostgreSQL is intentionally external so teams can use a local, managed, or containerized database of their choice.
+Compose starts PostgreSQL, Redis, Django/Daphne, a Celery worker, Celery Beat, and the React/Nginx frontend. Open `http://localhost:8080` after the containers become healthy. PostgreSQL and Redis use named volumes, and local credentials can be replaced in `.env`.
 
 ## Environment configuration
 
@@ -239,11 +258,11 @@ Use seeded demo data only. Never capture real employee details, emails, access t
 
 ## Roadmap
 
-- Add CI workflows for backend and frontend validation
 - Expand integration and browser test coverage
 - Add OpenAPI schema generation and interactive API documentation
 - Add reusable demo-data fixtures
 - Add observability dashboards and structured tracing
+- Establish versioned load-test baselines and service-level objectives
 - Add internationalization and accessibility audits
 
 ## Contributing
